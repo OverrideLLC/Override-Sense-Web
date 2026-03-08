@@ -1,9 +1,11 @@
 ---
+import { Image } from 'astro:assets';
+import configImg from '../../assets/screenshots/Configuraciones.png';
 ---
-<section class="py-32 px-4 lg:px-8 bg-surface border-b border-border">
+<section class="py-32 px-4 lg:px-8 bg-surface border-b border-border overflow-hidden">
   <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-16 items-center">
-    <div class="md:w-1/2">
-      <h2 class="text-4xl md:text-6xl font-heading font-black uppercase tracking-tight mb-8">
+    <div class="w-full md:w-1/2">
+      <h2 class="text-3xl sm:text-4xl md:text-6xl font-heading font-black uppercase tracking-tight mb-6 md:mb-8">
         ¿Por qué<br/>Override Sense?
       </h2>
       <div class="h-1 w-24 bg-white mb-8"></div>
@@ -26,14 +28,10 @@
       </ul>
     </div>
     
-    <div class="md:w-1/2 bg-background border border-border p-8 rounded-none flex items-center justify-center min-h-[400px] relative overflow-hidden group">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_0%,transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-        <div class="text-center z-10">
-           <div class="w-32 h-32 border border-zinc-700 bg-surface flex items-center justify-center mx-auto mb-6 relative">
-              <span class="absolute w-full h-full border border-white animate-ping opacity-20"></span>
-              <span class="text-5xl">🦻</span>
-           </div>
-           <p class="font-heading font-bold text-2xl uppercase tracking-widest text-zinc-500 group-hover:text-white transition-colors duration-300">Escucha Visual</p>
+    <div class="w-full md:w-1/2 bg-background border border-border p-4 sm:p-8 pt-12 sm:pt-16 rounded-none flex items-end justify-center min-h-[300px] md:min-h-[500px] relative overflow-hidden group">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_0%,transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-0"></div>
+        <div class="absolute bottom-0 w-48 md:w-64 translate-y-12 group-hover:translate-y-4 transition-transform duration-700 ease-out z-10">
+           <Image src={configImg} alt="Sensibilidad y Configuraciones" class="w-full h-auto border border-zinc-700 drop-shadow-2xl grayscale transition-all duration-700 group-hover:grayscale-0" />
         </div>
     </div>
   </div>

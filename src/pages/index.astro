@@ -3,17 +3,18 @@ import MainLayout from '../presentation/layouts/MainLayout.astro';
 import Hero from '../presentation/components/Hero.astro';
 import Features from '../presentation/components/Features.astro';
 import WhyOverride from '../presentation/components/WhyOverride.astro';
+import Screenshots from '../presentation/components/Screenshots.astro';
 import DownloadApp from '../presentation/components/DownloadApp.astro';
 import Footer from '../presentation/components/Footer.astro';
 ---
 
 <MainLayout title="Override Sense | Detecta sonidos con IA">
-  <header class="flex justify-between items-center p-6 border-b border-border absolute w-full top-0 z-50 bg-black/50 backdrop-blur-md">
-    <div class="font-heading font-black text-2xl uppercase tracking-tighter">Override</div>
-    <nav class="hidden md:flex gap-8 font-heading font-semibold text-sm uppercase tracking-widest text-zinc-400">
-      <a href="#features" class="hover:text-white transition-colors">Características</a>
-      <a href="/process" class="hover:text-white transition-colors">El Proceso</a>
-      <a href="#download" class="text-white border-b border-white pb-1">Descargar</a>
+  <header class="flex flex-col sm:flex-row justify-between items-center gap-6 p-4 pt-6 sm:p-6 border-b border-border absolute w-full top-0 z-50 bg-black/80 backdrop-blur-md">
+    <div class="font-heading font-black text-3xl uppercase tracking-tighter self-center sm:self-auto">Override</div>
+    <nav class="flex gap-6 sm:gap-8 font-heading font-semibold text-xs sm:text-sm uppercase tracking-widest text-zinc-400 overflow-x-auto w-full sm:w-auto justify-center sm:justify-end pb-2 sm:pb-0">
+      <a href="#features" class="hover:text-white transition-colors shrink-0">Características</a>
+      <a href="/process" class="hover:text-white transition-colors shrink-0">El Proceso</a>
+      <a href="#download" class="text-white border-b border-white pb-1 shrink-0">Descargar</a>
     </nav>
   </header>
   
@@ -21,6 +22,7 @@ import Footer from '../presentation/components/Footer.astro';
     <Hero />
     <Features />
     <WhyOverride />
+    <Screenshots />
     <DownloadApp />
   </main>
   
