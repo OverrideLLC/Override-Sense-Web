@@ -1,0 +1,42 @@
+---
+const features = [
+  {
+    title: "Detección Inteligente",
+    description: "Utiliza el modelo YAMNet para identificar más de 500 tipos de sonidos en tiempo real (Críticos, Advertencias, Información).",
+    icon: "🧠"
+  },
+  {
+    title: "Feedback Sensorial",
+    description: "Visualización reactiva, alertas heads-up con pantalla bloqueada y 7 patrones de vibración.",
+    icon: "👁️"
+  },
+  {
+    title: "Personalización",
+    description: "Soporte para Material You, ajuste de sensibilidad del micrófono y optimización de batería.",
+    icon: "🎨"
+  },
+  {
+    title: "Privacidad Primero",
+    description: "Procesamiento 100% On-Device. Ningún audio es grabado, almacenado o enviado a la nube.",
+    icon: "🔒"
+  }
+];
+---
+<section id="features" class="py-32 px-4 lg:px-8 border-b border-border">
+  <div class="max-w-7xl mx-auto">
+    <div class="mb-20">
+      <h2 class="text-4xl md:text-6xl font-heading font-black uppercase tracking-tight">Capacidades.</h2>
+      <div class="h-1 w-24 bg-white mt-8"></div>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {features.map(f => (
+        <div class="group border border-border bg-background hover:bg-surface transition-all duration-300 p-10 cursor-default">
+          <div class="text-5xl mb-8 grayscale group-hover:grayscale-0 transition-all">{f.icon}</div>
+          <h3 class="text-2xl font-heading font-bold mb-4 uppercase">{f.title}</h3>
+          <p class="text-zinc-400 font-sans leading-relaxed text-lg">{f.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

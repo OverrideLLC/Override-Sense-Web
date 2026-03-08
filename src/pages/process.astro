@@ -1,0 +1,93 @@
+---
+import MainLayout from '../presentation/layouts/MainLayout.astro';
+import Footer from '../presentation/components/Footer.astro';
+---
+
+<MainLayout title="Cómo se hizo | Override Sense">
+  <header class="flex justify-between items-center p-6 border-b border-border sticky w-full top-0 z-50 bg-black/80 backdrop-blur-md">
+    <a href="/" class="font-heading font-black text-2xl uppercase tracking-tighter hover:text-zinc-300 transition-colors">← Override</a>
+  </header>
+  
+  <main class="py-24 px-4 lg:px-8 max-w-4xl mx-auto font-sans">
+    <div class="mb-16">
+      <h1 class="text-5xl md:text-7xl font-heading font-black uppercase tracking-tighter mb-4">El Proceso.</h1>
+      <p class="text-2xl text-zinc-400">Técnicas, herramientas y arquitectura detrás de Override Sense.</p>
+      <div class="h-1 w-32 bg-white mt-10"></div>
+    </div>
+
+    <article class="space-y-16">
+      <section>
+        <h2 class="text-3xl font-heading font-bold uppercase mb-6 text-zinc-200">Visión Técnica</h2>
+        <p class="text-lg text-zinc-400 leading-relaxed">
+          Override Sense no es un cliente ligero. Es una aplicación Android nativa intensiva en procesamiento. El desafío técnico principal fue ejecutar inferencia de audio continua <strong class="text-white">en el dispositivo (On-Device AI)</strong>, logrando un balance entre precisión, rendimiento y consumo de batería, asegurando al mismo tiempo la privacidad total del usuario.
+        </p>
+      </section>
+
+      <div class="border-t border-border"></div>
+
+      <section>
+        <h2 class="text-3xl font-heading font-bold uppercase mb-6 text-zinc-200">Stack Tecnológico</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <div class="border border-border p-6 bg-surface hover:bg-surface-hover transition-colors">
+            <h3 class="font-heading font-bold text-xl uppercase mb-2">Jetpack Compose</h3>
+            <p class="text-sm text-zinc-500">UI declarativa moderna con soporte para Material 3 y temas dinámicos.</p>
+          </div>
+          <div class="border border-border p-6 bg-surface hover:bg-surface-hover transition-colors">
+            <h3 class="font-heading font-bold text-xl uppercase mb-2">Kotlin Flow / Coroutines</h3>
+            <p class="text-sm text-zinc-500">Manejo asíncrono para streaming de audio e inferencia sin bloquear la UI.</p>
+          </div>
+          <div class="border border-border p-6 bg-surface hover:bg-surface-hover transition-colors">
+            <h3 class="font-heading font-bold text-xl uppercase mb-2">TensorFlow Lite</h3>
+            <p class="text-sm text-zinc-500">Motor de ML con el modelo YAMNet para clasificación de 500+ sonidos.</p>
+          </div>
+          <div class="border border-border p-6 bg-surface hover:bg-surface-hover transition-colors">
+            <h3 class="font-heading font-bold text-xl uppercase mb-2">Koin</h3>
+            <p class="text-sm text-zinc-500">Inyección de dependencias ligera para desacoplar componentes.</p>
+          </div>
+          <div class="border border-border p-6 bg-surface hover:bg-surface-hover transition-colors">
+            <h3 class="font-heading font-bold text-xl uppercase mb-2">WorkManager</h3>
+            <p class="text-sm text-zinc-500">Gestión de Foreground Services para monitoreo continuo seguro.</p>
+          </div>
+          <div class="border border-border p-6 bg-surface hover:bg-surface-hover transition-colors">
+            <h3 class="font-heading font-bold text-xl uppercase mb-2">Clean Architecture</h3>
+            <p class="text-sm text-zinc-500">Domino, Datos y Presentación bien delimitados con MVVM.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="border-t border-border"></div>
+
+      <section>
+        <h2 class="text-3xl font-heading font-bold uppercase mb-6 text-zinc-200">Arquitectura y Estructura</h2>
+        <p class="text-lg text-zinc-400 mb-6 leading-relaxed">
+          El proyecto está estructurado estratégicamente en características (`feature`) modulares, apoyadas por capas `core` y de inyección (`di`), lo cual facilita la escalabilidad y los test unitarios.
+        </p>
+        <pre class="bg-zinc-900 border border-zinc-700 p-6 overflow-x-auto text-sm font-mono text-zinc-300">
+org.override.sense
+├── core                # Componentes comunes (UI, Notificaciones, Logger)
+├── feature
+│   ├── monitor         # Lógica principal de detección (Worker, TFLite, UI)
+│   ├── settings        # Gestión de preferencias y configuración
+│   ├── home            # Pantalla principal y navegación
+│   └── onboarding      # Flujo de bienvenida
+├── di                  # Módulos de Koin
+└── app                 # Clase Application y MainActivity
+        </pre>
+      </section>
+      
+      <div class="border-t border-border"></div>
+      
+      <section>
+        <h2 class="text-3xl font-heading font-bold uppercase mb-6 text-zinc-200">Desarrollo Web (Esta Landing)</h2>
+        <p class="text-lg text-zinc-400 leading-relaxed mb-6">
+          Para representar la identidad de la App móvil, se creó esta Landing page utilizando <strong>Astro</strong> y <strong>Tailwind CSS (v4)</strong>. El objetivo fue mantener un tiempo de carga casi instantáneo, un renderizado estático fuerte orientado a un despliegue sin servidor mediante <strong>Cloudflare Pages</strong>.
+        </p>
+        <p class="text-lg text-zinc-400 leading-relaxed">
+          El diseño sigue un enfoque brutalista y minimalista Monocromático de alto contraste. Para replicar los destellos y notificaciones visuales de la app en un entorno web estático, integramos microanimaciones sutiles vía CSS nativo en el Navbar y Hero sections.
+        </p>
+      </section>
+    </article>
+  </main>
+  
+  <Footer />
+</MainLayout>

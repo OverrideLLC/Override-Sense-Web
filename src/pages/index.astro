@@ -1,11 +1,28 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import MainLayout from '../presentation/layouts/MainLayout.astro';
+import Hero from '../presentation/components/Hero.astro';
+import Features from '../presentation/components/Features.astro';
+import WhyOverride from '../presentation/components/WhyOverride.astro';
+import DownloadApp from '../presentation/components/DownloadApp.astro';
+import Footer from '../presentation/components/Footer.astro';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<MainLayout title="Override Sense | Detecta sonidos con IA">
+  <header class="flex justify-between items-center p-6 border-b border-border absolute w-full top-0 z-50 bg-black/50 backdrop-blur-md">
+    <div class="font-heading font-black text-2xl uppercase tracking-tighter">Override</div>
+    <nav class="hidden md:flex gap-8 font-heading font-semibold text-sm uppercase tracking-widest text-zinc-400">
+      <a href="#features" class="hover:text-white transition-colors">Características</a>
+      <a href="/process" class="hover:text-white transition-colors">El Proceso</a>
+      <a href="#download" class="text-white border-b border-white pb-1">Descargar</a>
+    </nav>
+  </header>
+  
+  <main>
+    <Hero />
+    <Features />
+    <WhyOverride />
+    <DownloadApp />
+  </main>
+  
+  <Footer />
+</MainLayout>
